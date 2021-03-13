@@ -4,12 +4,14 @@ PSAdvantage was coded with flexibility and easiness in mind. Using it requires a
 
 |Name|Help|
 |---|---|
+|Get-GHBaseRestURI||
 |Get-GHJob|Lists workflow jobs. A workflow job is a set of steps that execute on the same runner|
 |Get-GHLatestJob|Gets the last job that ran for the specified repository|
 |Get-GHLatestRun|Gets the last job that ran for the specified repository|
 |Get-GHLog|Download a plain text file of logs for a workflow job|
 |Get-GHRepo|Get info on a repo|
 |Get-GHRun|Lists all workflow runs for a repository|
+|Get-GHSecret|Gets the secrets name for the specified repo|
 |Get-GHWorkflow|Lists the workflows in a repository|
 |Import-PSAdvantageConfig|Reads PSAdvantage configuration, has the GitHub Access token|
 |Invoke-Advantage |Invoke the GitHub Actions Automation Framework|
@@ -17,9 +19,12 @@ PSAdvantage was coded with flexibility and easiness in mind. Using it requires a
 |Invoke-GHWorkflow|Trigger a GitHub Actions workflow run|
 |New-GHRepo|Creates a new private GitHub repository|
 |Remove-GHRepo|Removes a repository|
+|Remove-GHRepoWorkflowFile|Deletes a file in a repository|
+|Remove-GHSecret|Deletes a secret in a repository using the secret name|
 |Stop-GHRun|Stops a workflow run using its id|
 |Test-GHPath|Determines whether all elements of a GitHub path exists|
 |Test-GHRepo|Determines if a GitHub repository exists|
+|Test-GHSecret|Test of the names secret exists in the specified repo|
 
 ### Creating a new repository
 Function: `New-GHRepo`
@@ -96,21 +101,17 @@ Gives you the option to save logs for a specific run. Should be used whenever yo
 
 Example: `Invoke-Advantage dfinke $reponame -template basic-powershell -command '"Hello World!"' -saveLogs ./logsDir`
 
-<!-- ### Deleting a workflow/repository
-Flag: `-D` | `--delete`
+### Remove a workflow/repository
 
-Deletes a workflow or a repository. Depending upon input, it can delete a repository if it is in the form of `{user_name}/{repo_name}` or a workflow, if the YAML config file name is given. 
+Deletes a repository.
 
-> __NOTE__: For deleting workflows, only the name of the file should be supplied without the `.yml` extension.
+Example: `Remove-GHRepo dfinke pstest`
 
-Example: `./bludger.py -D dfinke/xyz` or `./bludger.py -s dfinke/xyz -D basic-shell`
+### Remove a repository workflow 
 
-### Enabling verbose mode
-Flag: `-v`
+Deletes a repository workflow.
 
-Enables more detailed information. Multiple `-v` increases verbosity of output.
-
-Usage: `./bludger.py [options] -vvv`
+Example: `Remove-GHRepo dfinke pstest basic-powershell.yml`
 
 ### Manually trigger a workflow
 Flag: `--trigger`
@@ -118,7 +119,7 @@ Flag: `--trigger`
 Enables you to manually trigger a workflow. Accepts a workflow configuration file name which MUST be already present on the repository supplied with the `-s` argument.
 
 Usage: `./bludger.py -s {user_name}/{repo_name} --trigger {template_name}`  
-Example: `./bludger.py -s dfinke/xyz --trigger basic-shell` -->
+Example: `./bludger.py -s dfinke/xyz --trigger basic-shell`
 
 ### Stopping a workflow
 Function: `Stop-GHRun` -owner dfinke -repo pstest -runId 559299780
