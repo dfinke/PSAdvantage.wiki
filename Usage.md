@@ -9,6 +9,7 @@ PSAdvantage was coded with flexibility and easiness in mind. Using it requires a
 |Get-GHLatestJob|Gets the last job that ran for the specified repository|
 |Get-GHLatestRun|Gets the last job that ran for the specified repository|
 |Get-GHLog|Download a plain text file of logs for a workflow job|
+|Get-GHMetrics|Gets GitHub metrics on repositories|
 |Get-GHRepo|Get info on a repo|
 |Get-GHRun|Lists all workflow runs for a repository|
 |Get-GHSecret|Gets the secrets name for the specified repo|
@@ -21,6 +22,7 @@ PSAdvantage was coded with flexibility and easiness in mind. Using it requires a
 |Remove-GHRepo|Removes a repository|
 |Remove-GHRepoWorkflowFile|Deletes a file in a repository|
 |Remove-GHSecret|Deletes a secret in a repository using the secret name|
+|Set-GHRepoVisibility|Set the visibility of a repository|
 |Stop-GHRun|Stops a workflow run using its id|
 |Test-GHPath|Determines whether all elements of a GitHub path exists|
 |Test-GHRepo|Determines if a GitHub repository exists|
