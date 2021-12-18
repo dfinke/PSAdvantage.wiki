@@ -14,6 +14,7 @@ PSAdvantage was coded with flexibility and easiness in mind. Using it requires a
 |Get-GHRun|Lists all workflow runs for a repository|
 |Get-GHSecret|Gets the secrets name for the specified repo|
 |Get-GHWorkflow|Lists the workflows in a repository|
+|Get-GHStargazers|Gets GitHub stargazers on repositories|
 |Import-PSAdvantageConfig|Reads PSAdvantage configuration, has the GitHub Access token|
 |Invoke-Advantage |Invoke the GitHub Actions Automation Framework|
 |Invoke-GHPush|Commits and pushes a local changes to GitHub|
