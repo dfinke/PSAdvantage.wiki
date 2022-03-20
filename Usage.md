@@ -4,17 +4,22 @@ PSAdvantage was coded with flexibility and easiness in mind. Using it requires a
 
 |Name|Help|
 |---|---|
+|Get-GHAllReports|Gets all metrics from a GitHub repo, Releases, Issues, and Pull Requests. Exports to Excel
 |Get-GHBaseRestURI||
+|Get-GHIssue|Get issues in a GitHub repository
+|Get-GHIssueReport|Get issues in a GitHub repository, and save them to Excel, and make a pivot table
 |Get-GHJob|Lists workflow jobs. A workflow job is a set of steps that execute on the same runner|
 |Get-GHLatestJob|Gets the last job that ran for the specified repository|
 |Get-GHLatestRun|Gets the last job that ran for the specified repository|
 |Get-GHLog|Download a plain text file of logs for a workflow job|
 |Get-GHMetrics|Gets GitHub metrics on repositories|
+|Get-GHPullRequest|Get pull requests in a GitHub repository
+|Get-GHPullRequestReport|Get pull requests in a GitHub repository, and save them to Excel, and make a pivot table
 |Get-GHRepo|Get info on a repo|
 |Get-GHRun|Lists all workflow runs for a repository|
 |Get-GHSecret|Gets the secrets name for the specified repo|
-|Get-GHWorkflow|Lists the workflows in a repository|
 |Get-GHStargazers|Gets GitHub stargazers on repositories|
+|Get-GHWorkflow|Lists the workflows in a repository|
 |Import-PSAdvantageConfig|Reads PSAdvantage configuration, has the GitHub Access token|
 |Invoke-Advantage |Invoke the GitHub Actions Automation Framework|
 |Invoke-GHPush|Commits and pushes a local changes to GitHub|
@@ -28,6 +33,10 @@ PSAdvantage was coded with flexibility and easiness in mind. Using it requires a
 |Test-GHPath|Determines whether all elements of a GitHub path exists|
 |Test-GHRepo|Determines if a GitHub repository exists|
 |Test-GHSecret|Test of the names secret exists in the specified repo|
+
+
+
+
 
 ### Creating a new repository
 Function: `New-GHRepo`
@@ -148,3 +157,17 @@ Get-GHLatestRun dfinke $reponame | Stop-GHRun
 
 Get-GHLatestRun dfinke $reponame
 ```
+
+## GitHub Metrics
+
+Pipe and array of `org/repo` into `Get-GHIssueReport` to get this issue report. It retrieves the open and closed issues from repo, calculates the number of days the is was opened, exports it to Excel and creates a pivot table showing how many issues were opened/closed by, `year`, `month`, and `quarter`.
+
+```powershell
+'powershell/powershell','powershell/vscode-powershell','PowerShell/PowerShellEditorServices' | Get-GHIssueReport
+```
+
+![](./media/GetAndCalcIssuesMetrics.png)
+
+Same approach, pipe it to `Get-GHPullRequestReport` or `Get-GHRelease`.
+
+Finally you can `Get-GHAllReports` to get all the above reports.
