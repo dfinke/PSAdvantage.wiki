@@ -15,6 +15,8 @@ PSAdvantage was coded with flexibility and easiness in mind. Using it requires a
 |Get-GHMetrics|Gets GitHub metrics on repositories|
 |Get-GHPullRequest|Get pull requests in a GitHub repository
 |Get-GHPullRequestReport|Get pull requests in a GitHub repository, and save them to Excel, and make a pivot table
+|Get-GHRelease|Get releases in a GitHub repository
+|Get-GHReleaseReport|Get releases in a GitHub repository, and export them to Excel
 |Get-GHRepo|Get info on a repo|
 |Get-GHRun|Lists all workflow runs for a repository|
 |Get-GHSecret|Gets the secrets name for the specified repo|
@@ -33,10 +35,6 @@ PSAdvantage was coded with flexibility and easiness in mind. Using it requires a
 |Test-GHPath|Determines whether all elements of a GitHub path exists|
 |Test-GHRepo|Determines if a GitHub repository exists|
 |Test-GHSecret|Test of the names secret exists in the specified repo|
-
-
-
-
 
 ### Creating a new repository
 Function: `New-GHRepo`
